@@ -745,7 +745,7 @@ export default function CaseStudy() {
     });
 
     return () => observer.disconnect();
-  }, [slug]);
+  }, [slug, isLocked]);
 
   // Analytics: each section counts once per visit when it reaches the middle band of the
   // screen (the same band that lights up the side index), with its index label.
@@ -774,7 +774,8 @@ export default function CaseStudy() {
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
-  }, [slug]);
+    // isLocked: on a password-protected study the sections only exist once it's unlocked
+  }, [slug, isLocked]);
 
   /* The page arrives in layers as it scrolls into view: the header's lines one after another and
      then its image, each section's caption before its title, and each block of the story as it
