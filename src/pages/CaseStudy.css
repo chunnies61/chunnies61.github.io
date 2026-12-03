@@ -1860,14 +1860,19 @@ a.cs-index-item.is-active:hover {
   }
 }
 
-/* Password gate — a standalone page on the primary colour, no footer */
+/* Password gate — a standalone page on the home page's graph paper, no footer */
 body:has(.cs-gate) .footer {
   display: none;
 }
 
-/* Let the blue run to the bottom edge whatever the nav's height */
+/* The grid lives on <body> so it runs to the bottom edge whatever the nav's
+   height, and so its lines stay in step with the ones on the home page. */
 body:has(.cs-gate) {
-  background: var(--accent);
+  background-color: color-mix(in srgb, var(--gray-50) 50%, #fff);
+  background-image:
+    linear-gradient(90deg, rgba(69, 117, 231, 0.055) 1px, transparent 1px),
+    linear-gradient(rgba(69, 117, 231, 0.055) 1px, transparent 1px);
+  background-size: 31px 31px;
 }
 
 .cs-gate {
@@ -1876,7 +1881,6 @@ body:has(.cs-gate) {
   align-items: center;
   justify-content: center;
   padding: 48px 24px;
-  background: var(--accent);
 }
 
 .cs-gate .cs-protected {
@@ -1891,32 +1895,26 @@ body:has(.cs-gate) {
   margin-top: 16px;
   font-size: 28px;
   font-weight: 700;
-  color: #fff;
+  color: var(--accent-dark);
   text-wrap: balance;
 }
 
-.cs-gate .cs-protected p {
-  color: rgba(255, 255, 255, 0.88);
+/* A short field: a passcode needs no more room than this, and the pair sits
+   centred under the copy rather than stretched across it. */
+.cs-gate .cs-password-form {
+  justify-content: center;
 }
 
 .cs-gate .cs-password-input {
-  border-color: transparent;
+  flex: 0 0 auto;
+  width: 180px;
+  padding: 9px 14px;
+  font-size: 14px;
 }
 
 .cs-gate .cs-password-input:focus {
-  border-color: #fff;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
-}
-
-.cs-gate .btn-primary {
-  background: #fff;
-  color: var(--accent-dark);
-  box-shadow: none;
-}
-
-.cs-gate .cs-password-error {
-  color: #fff;
-  font-weight: 600;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(69, 117, 231, 0.18);
 }
 
 /* Prototypes — heading, intro, stage and the placeholder shown while their

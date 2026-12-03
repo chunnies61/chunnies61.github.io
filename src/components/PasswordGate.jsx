@@ -41,28 +41,28 @@ export default function PasswordGate({ onUnlock }) {
         <span className="cs-protected-lock">🔒</span>
         <h1>This is a protected page</h1>
         <p>
-          This project contains confidential client work. Enter the password to view it, or
-          reach out and I'm happy to walk through it directly.
+          Enter the passcode to view it, or reach out and I'm happy to walk you through it
+          directly.
         </p>
         <form className="cs-password-form" onSubmit={submit}>
           <input
             type="password"
             inputMode="numeric"
             className="cs-password-input"
-            placeholder="Password"
+            placeholder="Passcode"
             value={value}
             onChange={(e) => {
               setValue(e.target.value);
               setError(false);
             }}
-            aria-label="Password"
+            aria-label="Passcode"
             autoFocus
           />
           <button type="submit" className="btn btn-primary">
             Unlock
           </button>
         </form>
-        {error && <p className="cs-password-error">Incorrect password. Try again.</p>}
+        {error && <p className="cs-password-error">Incorrect passcode. Try again.</p>}
       </div>
     </main>
   );
