@@ -1,6 +1,6 @@
 # Analytics
 
-Google Analytics 4 (`G-Z653Z8YTVL`) loads from `index.html`, only on yichuns.com, so local
+Google Analytics 4 (`G-1X6G315C05`, property "2027") loads from `index.html`, only on yichuns.com, so local
 previews aren't counted. Events go through `track()` in `src/analytics.js`.
 
 This file lives in the repo only; it isn't part of the published site.
