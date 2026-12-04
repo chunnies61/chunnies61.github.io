@@ -3,7 +3,6 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, useParams, Navigate } from "react-router-dom";
 import { getCaseStudy, caseStudies } from "../data/caseStudies";
 import site from "../data/site.json";
-import ContactCta from "../components/ContactCta";
 import PersonaTabs from "../components/PersonaTabs";
 import IAMap from "../components/IAMap";
 import PilotScorecard from "../components/PilotScorecard";
@@ -1055,7 +1054,6 @@ export default function CaseStudy() {
         </nav>
       )}
 
-      <ContactCta />
     </article>
   );
 }

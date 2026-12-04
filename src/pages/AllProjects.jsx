@@ -1,5 +1,4 @@
 import site from "../data/site.json";
-import ContactCta from "../components/ContactCta";
 import { ProjectLinks, ProjectMedia, projectImages } from "../components/SideProject";
 import "./AllProjects.css";
 
@@ -48,7 +47,6 @@ export default function AllProjects() {
         </div>
       </div>
 
-      <ContactCta />
     </article>
   );
 }

@@ -1,5 +1,7 @@
+/* The page's own background, centred: the invitation to get in touch with its two buttons,
+   then the credit line a good way below. */
 .footer {
-  padding: 32px 0 48px;
+  padding: var(--space-section) 0 48px;
   text-align: center;
   color: var(--text-soft);
   font-size: 13px;
@@ -7,10 +9,46 @@
 
 .footer-inner {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px 20px;
+  gap: 72px;
 }
 
+.footer-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
 
+.footer-cta h2 {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.footer-subtitle {
+  margin: 8px 0 0;
+  font-size: 18px;
+  color: var(--text-soft);
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-credit {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .footer-cta h2 {
+    font-size: 22px;
+  }
+
+  .footer-inner {
+    gap: 56px;
+  }
+}

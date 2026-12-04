@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 import site from "../data/site.json";
-import ContactCta from "../components/ContactCta";
 import GridGlow from "../components/GridGlow";
 import KeySkills from "../components/KeySkills";
 import Testimonials from "../components/Testimonials";
@@ -46,7 +45,6 @@ export default function About() {
 
       <Testimonials />
 
-      <ContactCta title={home.ctaTitle} subtitle={home.ctaSubtitle} />
     </div>
   );
 }

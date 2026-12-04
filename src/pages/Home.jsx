@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import site from "../data/site.json";
 import Tag from "../components/Tag";
-import ContactCta from "../components/ContactCta";
 import FallingTools from "../components/falling-tools/FallingTools";
 import ArrowButton from "../components/ArrowButton";
 import ProjectModal from "../components/ProjectModal";
@@ -149,7 +148,6 @@ export default function Home() {
 
       <ProjectModal project={openProject} onClose={() => setOpenProject(null)} />
 
-      <ContactCta title={home.ctaTitle} subtitle={home.ctaSubtitle} />
     </div>
   );
 }
