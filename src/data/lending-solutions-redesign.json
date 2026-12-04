@@ -779,9 +779,9 @@
             {
               "type": "split",
               "text": [
-                "The rituals kept teams in sync, but not in sequence: every owner could defend their slice, and no one could order the work across all of them.",
-                "When leadership called a three-day portfolio workshop at the Ohio HQ, I joined as the only designer among POs, journey owners, data, architecture and risk, walking each initiative through to owner, dependency and sequence.",
-                "I brought prototypes, and they became the room's reference points. The agenda named them. Framing every feature by persona and journey, rather than by system boundary, shaped the Workspace model we left with: persona views and work queues, one experience instead of ten apps."
+                "The rituals kept teams in sync, but not in sequence: every owner defended their slice, and no one ordered the work across them.",
+                "At a three-day portfolio workshop at the Ohio HQ, I was the only designer in the room, walking each initiative through to owner, dependency and sequence.",
+                "My prototypes became the room's reference points. Framing features by persona and journey, not system boundary, shaped the Workspace model: one experience instead of ten apps."
               ],
               "src": "/images/lending-hq-workshop-screen.jpg",
               "label": "Walking the portfolio through on screen at the Ohio HQ"
@@ -863,21 +863,20 @@
             {
               "value": "14 min",
               "label": "Faster loan request submission",
-              "icon": "bolt",
-              "desc": "New Loan Request App vs. the old one"
+              "desc": "New Loan Request App vs. the old one",
+              "emoji": "⚡"
             },
             {
               "value": "~3×",
               "label": "Faster credit questionnaire",
-              "icon": "pen-to-square",
-              "tone": "violet",
-              "desc": "e-CQ vs. DocuSign, ~5 min typical"
+              "desc": "e-CQ vs. DocuSign, ~5 min typical",
+              "emoji": "✍️"
             },
             {
               "value": "~22%",
               "label": "New-ticket NIGO rate",
-              "icon": "check-circle",
-              "desc": "Down from ~60% in discovery"
+              "desc": "Down from ~60% in discovery",
+              "emoji": "✅"
             }
           ]
         },
@@ -902,7 +901,7 @@
         {
           "type": "callout",
           "label": "The takeaway",
-          "value": "Users don't need more tools. They need the next one, already connected. So I design for the single pane of glass, not the single product: where it sits in the whole experience, with no duplicated work, one unified feel, and a seamless hand-off to every app around it."
+          "value": "Users don't need more tools, they need the next one, already connected. So I design for the single pane of glass, not the single product."
         },
         {
           "type": "list",
