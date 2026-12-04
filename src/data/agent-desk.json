@@ -232,10 +232,6 @@
                   "video": "/videos/centralized-application-management.mp4"
                 }
               ]
-            },
-            {
-              "type": "text",
-              "value": "Preview/Edit only works if the agent actually reads it. Nothing forces attention, only presence. It lowers the error rate; it doesn't zero it."
             }
           ]
         },
@@ -262,10 +258,6 @@
                   "video": "/videos/managers-menu.mp4"
                 }
               ]
-            },
-            {
-              "type": "text",
-              "value": "Role boundaries were set with Compliance, not measured. There's no dataset proving the right cutoff between agent and manager access, only a defensible one."
             }
           ]
         }
@@ -310,6 +302,30 @@
           "type": "quote",
           "value": "Agent Desk 3.0 is a major leap forward in our verification process — transforming how agents work and unlocking better customer experiences.",
           "attribution": "Leadership"
+        }
+      ]
+    },
+    {
+      "id": "reflection",
+      "kicker": "Reflection",
+      "title": "What I'd take, and what I'd still test",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "title": "Design for the gaps, not the screens",
+              "desc": "The 3.2 days weren't lost inside any one screen but between systems, so the biggest win came from removing the middleware rather than polishing a page."
+            },
+            {
+              "title": "Friction belongs on irreversible actions",
+              "desc": "Preview/Edit only works if the agent actually reads it. Nothing forces attention, only presence, so it lowers the error rate rather than zeroing it."
+            },
+            {
+              "title": "Access by role is defensible, not proven",
+              "desc": "Role boundaries were set with Compliance, not measured. There's no dataset yet proving the right cutoff between agent and manager access."
+            }
+          ]
         }
       ]
     }
