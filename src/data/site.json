@@ -35,7 +35,8 @@
           "link": "https://www.red-dot.org/project/sora-92728"
         },
         "desc": [
-          "SORA is a women's personal safety companion paired with Apple Watch, offering mode-based protection, safe-word detection, and trusted-circle check-ins for the 1 in 3 women worldwide who don't feel safe in their own community. SORA does not surveil. It accompanies."
+          "In big cities, many women feel unsafe getting home, with high crime rates turning every late walk or ride into a worry. The help available is scattered across texts, location apps and panic buttons that each cover one moment.",
+          "SORA is a women’s safety companion for iPhone and Apple Watch that stays with her for the whole walk. One tap starts it and shares it with her circle, help begins quietly through a long press, a crown double-tap or a fake call, and a missed check-in escalates on its own while “I’m OK” stops it at any step. Location is shared only while she walks and deleted on arrival, so safety never becomes surveillance."
         ],
         "link": "https://ziyi0619.github.io/sora/",
         "images": [
@@ -58,7 +59,8 @@
           "link": "https://www.red-dot.org/project/pawpath-92758"
         },
         "desc": [
-          "PawPath is an automated post-adoption monitoring platform that replaces manual shelter follow-up with scheduled adopter check-ins and a real-time staff dashboard. It surfaces flagged cases, declining wellbeing scores, and overdue check-ins early, so shelters can intervene before an animal is returned."
+          "Every year, millions of animals are adopted from shelters, but once an animal goes home, most shelters close the file. Adopters are left unsure where to turn, small problems grow, and around one in ten adopted animals is returned within six months. PawPath is a two-sided care system that keeps shelters and adopters connected through the whole adoption journey: shelters see who needs attention and step in early, adopters share quick updates and reach the shelter in one message, and one shared record follows each animal into its new home.",
+          "The project was inspired by my own experience adopting my cat, when I felt how quickly that support disappears."
         ],
         "link": "https://pawpath.framer.website/",
         "images": [
@@ -80,7 +82,8 @@
           "link": "https://www.red-dot.org/project/afterwards-92726"
         },
         "desc": [
-          "No one wants to think about what comes after, so almost no one does — and the people we love are left searching in the worst week of their lives. Afterwards does that thinking early: what to leave, who to tell, what to say. Not paperwork. A last act of love."
+          "Most of us never think about what happens after a death until we are facing it. Then, in the middle of grief, families are asked to settle accounts, find documents, and make decisions they were never prepared for. Existing services each cover one piece: the funeral, the paperwork, or grief support.",
+          "Afterwards is a concept mobile app that serves both sides. People prepare their records, wishes, and letters in advance. When the time comes, the family is guided through what follows one task at a time, urgent first, with a pause for \"I need a moment.\""
         ],
         "link": "https://afterwards-app.webflow.io/",
         "images": [
