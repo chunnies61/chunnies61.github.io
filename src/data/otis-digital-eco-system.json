@@ -292,27 +292,26 @@
             {
               "value": "−70%",
               "label": "Task completion time",
-              "icon": "hourglass",
-              "desc": "Less time to finish a task in Cloud EMS 2.0."
+              "desc": "Less time to finish a task in Cloud EMS 2.0.",
+              "emoji": "⏳"
             },
             {
               "value": "−45%",
               "label": "Error rate",
-              "icon": "exclamation-triangle",
-              "tone": "red",
-              "desc": "Fewer mistakes made while completing those tasks."
+              "desc": "Fewer mistakes made while completing those tasks.",
+              "emoji": "⚠️"
             },
             {
               "value": "Millions",
               "label": "Active users",
-              "icon": "user-circle",
-              "desc": "Pilot → millions of users"
+              "desc": "Pilot → millions of users",
+              "emoji": "👥"
             },
             {
               "value": "−50%",
               "label": "Support tickets & training time",
-              "icon": "headphone-mic",
-              "desc": "Less help needed to learn and use the platform."
+              "desc": "Less help needed to learn and use the platform.",
+              "emoji": "🎧"
             }
           ]
         },
