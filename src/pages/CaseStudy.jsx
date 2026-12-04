@@ -614,13 +614,13 @@ function Block({ block }) {
       );
 
     case "titled-image":
-      // a sub-heading and a short intro, with one screenshot in a gray hairline frame beneath
+      // a sub-heading and a short intro, with one screenshot beneath
       return (
         <>
           {block.title && <h5 className="cs-lra-heading md-headline-small">{block.title}</h5>}
           {block.intro && <p className="cs-lra-intro">{block.intro}</p>}
           <img
-            className="cs-image cs-image--gray-outline"
+            className="cs-image"
             src={block.src}
             alt={block.label || ""}
             loading="lazy"

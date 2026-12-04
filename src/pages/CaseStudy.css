@@ -231,7 +231,7 @@ a.cs-index-item.is-active:hover {
 
 /* Indexed section — single column now that the rail carries the navigation */
 .cs-section {
-  /* 40px of its own + 20px of breathing room each side of the wave divider */
+  /* 40px of its own + 20px of breathing room each side of the divider */
   padding: 60px 0;
   /* Index jumps land below the 72px sticky site nav */
   scroll-margin-top: 72px;
@@ -426,11 +426,6 @@ a.cs-index-item.is-active:hover {
     min-height: 0;
     aspect-ratio: 4 / 3;
   }
-}
-
-/* A screenshot in a plain gray hairline frame (the same gray as the image pairs) */
-.cs-image--gray-outline {
-  border: 1px solid var(--gray-300);
 }
 
 .cs-image + .cs-image {
@@ -752,6 +747,9 @@ a.cs-index-item.is-active:hover {
   display: block;
   width: 100%;
   border-radius: var(--radius-media);
+  /* the exported videos end in a dark pixel column on the right edge (2652 px wide);
+     clip the last 3 of them, as a share of the width so it holds at any size */
+  clip-path: inset(0 0.12% 0 0);
 }
 
 .cs-surface-text {

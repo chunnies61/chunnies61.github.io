@@ -286,14 +286,12 @@ button {
   font-weight: 600;
 }
 
-/* ===== Wave dividers =====
-   Every section divider on the site is this wave: a sine, crest to crest, drawn
-   as a repeating mask so its colour is a variable. `round` re-spaces the tiles so
-   a line always starts and ends on a whole wave. Tune the colour and the height
-   (the period and stroke come from the tile: 18px, 1px) here and every divider follows. */
+/* ===== Dividers =====
+   Every section divider on the site is a plain straight hairline. Tune the colour and the
+   thickness here and every divider follows. */
 :root {
-  --wave-color: #e0e0e0;
-  --wave-height: 10px;
+  --divider-color: #e0e0e0;
+  --divider-height: 1px;
 }
 
 .cs-section,
@@ -310,26 +308,20 @@ button {
   position: absolute;
   left: 0;
   right: 0;
-  height: var(--wave-height);
-  background: var(--wave-color);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10' viewBox='0 0 18 10'%3E%3Cpath d='M0 1 C4.5 1 4.5 9 9 9 C13.5 9 13.5 1 18 1' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10' viewBox='0 0 18 10'%3E%3Cpath d='M0 1 C4.5 1 4.5 9 9 9 C13.5 9 13.5 1 18 1' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E");
-  -webkit-mask-repeat: round no-repeat;
-  mask-repeat: round no-repeat;
-  -webkit-mask-size: auto 100%;
-  mask-size: auto 100%;
+  height: var(--divider-height);
+  background: var(--divider-color);
   pointer-events: none;
 }
 
 /* Below an element, straddling its bottom edge */
 .cs-section::after,
 .cs-row::after {
-  bottom: calc(var(--wave-height) / -2);
+  bottom: calc(var(--divider-height) / -2);
 }
 
 /* Above an element, straddling its top edge */
 .cs-step::before {
-  top: calc(var(--wave-height) / -2);
+  top: calc(var(--divider-height) / -2);
 }
 
 /* No divider after the last section or row, before the first step, or on the
