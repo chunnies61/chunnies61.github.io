@@ -35,7 +35,7 @@
         {
           "type": "text",
           "value": [
-            "==Agent Desk is Best Egg's internal platform where verification agents approve or reject credit applications== for personal loans, credit cards, and secured auto loans, inside fraud-prevention and compliance rules. The decisions are irreversible, and they land on real people's credit outcomes.",
+            "Agent Desk is Best Egg's internal platform where verification agents approve or reject credit applications for personal loans, credit cards, and secured auto loans, inside fraud-prevention and compliance rules. The decisions are irreversible, and they land on real people's credit outcomes.",
             "The legacy system was fragmented across agent roles, forcing agents to act as \"human middleware\" and creating a 3.2-day bottleneck per application. As the solo designer, I owned it end-to-end: the workflow, the UX success metrics, and shipping inside a heavily regulated environment."
           ]
         },
@@ -104,7 +104,7 @@
         {
           "type": "step",
           "num": "1",
-          "title": "==Find the real bottleneck (it wasn't a screen)==",
+          "title": "Find the real bottleneck (it wasn't a screen)",
           "blocks": [
             {
               "type": "text",
@@ -130,8 +130,7 @@
               "label": "Five-stage journey map: emotion curve, verbatim quotes, and the design response per stage"
             },
             {
-              "type": "honest-note",
-              "label": "The insight",
+              "type": "text",
               "value": "The 3.2 days weren't lost inside any one screen. They were lost in the gaps between systems. Agents were human middleware, reconciling data by hand."
             },
             {
@@ -145,7 +144,7 @@
         {
           "type": "step",
           "num": "2",
-          "title": "==Reduce load through structure, not subtraction==",
+          "title": "Reduce load through structure, not subtraction",
           "blocks": [
             {
               "type": "text",
@@ -203,7 +202,7 @@
         {
           "type": "step",
           "num": "3",
-          "title": "==Design the right friction for irreversible actions==",
+          "title": "Design the right friction for irreversible actions",
           "blocks": [
             {
               "type": "text",
@@ -213,8 +212,7 @@
               ]
             },
             {
-              "type": "callout",
-              "label": "The line",
+              "type": "text",
               "value": "Objective, checkable items auto-clear. Anything needing human judgment must be confirmed by the agent."
             },
             {
@@ -236,7 +234,7 @@
               ]
             },
             {
-              "type": "honest-note",
+              "type": "text",
               "value": "Preview/Edit only works if the agent actually reads it. Nothing forces attention, only presence. It lowers the error rate; it doesn't zero it."
             }
           ]
@@ -244,7 +242,7 @@
         {
           "type": "step",
           "num": "4",
-          "title": "==Grant access by role, not by default==",
+          "title": "Grant access by role, not by default",
           "blocks": [
             {
               "type": "text",
@@ -266,7 +264,7 @@
               ]
             },
             {
-              "type": "honest-note",
+              "type": "text",
               "value": "Role boundaries were set with Compliance, not measured. There's no dataset proving the right cutoff between agent and manager access, only a defensible one."
             }
           ]
