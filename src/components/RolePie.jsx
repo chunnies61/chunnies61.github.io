@@ -54,7 +54,9 @@ export default function RolePie({ block }) {
     <figure className="cs-sc cs-pie" ref={figRef}>
       <div className="cs-sc-head">
         <figcaption>
-          <span className="cs-sc-title md-title-small">{title}</span>
+          <h5 className="cs-pie-heading md-headline-small">
+            {title}
+          </h5>
           {caption && <span className="cs-sc-caption md-body-small">{caption}</span>}
         </figcaption>
       </div>
@@ -86,10 +88,11 @@ export default function RolePie({ block }) {
               <li key={s.name}>
                 <span className={`cs-pie-swatch ${s.cls}`} aria-hidden="true" />
                 <span className="cs-pie-name">
-                  {s.name}
+                  <span className="cs-pie-line">
+                    {s.name} <span className="cs-pie-val">{pct(s.value)}</span>
+                  </span>
                   {s.parts && <span className="cs-pie-parts">{s.parts.map((p) => `${p.name} ${pct(p.value)}`).join(" · ")}</span>}
                 </span>
-                <span className="cs-pie-val">{pct(s.value)}</span>
               </li>
             ))}
           </ul>

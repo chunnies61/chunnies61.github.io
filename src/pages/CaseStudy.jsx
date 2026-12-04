@@ -126,24 +126,9 @@ function Section({ section }) {
 
 /* ---- Indexed-section renderer (content-rich case studies) ---- */
 
-function renderHighlighted(text) {
-  const parts = text.split(/(==.+?==)/g);
-  if (parts.length === 1) return text;
-  return parts.map((part, i) => {
-    const match = part.match(/^==(.+)==$/);
-    return match ? (
-      <mark className="cs-highlight" key={i}>
-        {match[1]}
-      </mark>
-    ) : (
-      part
-    );
-  });
-}
-
 function Paragraphs({ value }) {
   const items = Array.isArray(value) ? value : [value];
-  return items.map((p, i) => <p key={i}>{renderHighlighted(p)}</p>);
+  return items.map((p, i) => <p key={i}>{p}</p>);
 }
 
 function ImagePlaceholder({ label }) {
@@ -230,6 +215,25 @@ function Slideshow({ images, interval = SLIDESHOW_INTERVAL_MS }) {
   );
 }
 
+/* The screenshots of the old flow stacked one above the other, each with the problem it shows
+   written beside it: the screenshot takes about 80% of the width, in a frame drawn like the
+   prototypes' window, and the words the other 20%. All on one light gray panel. */
+function CaptionedStack({ tag, items }) {
+  return (
+    <div className="cs-bs">
+      {tag && <strong className="cs-bs-tag">{tag}</strong>}
+      {items.map((item) => (
+        <div className="cs-bs-row" key={item.src}>
+          <div className="cs-bs-frame">
+            <img src={item.src} alt={item.caption || ""} loading="lazy" />
+          </div>
+          <p className="cs-bs-caption">{item.caption}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /* Inline icon primitives for cards — 24px grid, stroke-based, inherit currentColor.
    Use "icon" on a card item instead of "emoji" when the mark should scale and
    theme with the text rather than render as a platform emoji glyph. */
@@ -303,7 +307,7 @@ function Block({ block }) {
           {block.items.map((item, i) => (
             <li key={i}>
               {typeof item === "string" ? (
-                renderHighlighted(item)
+                item
               ) : (
                 <>
                   <strong>{item.title}</strong>
@@ -335,8 +339,18 @@ function Block({ block }) {
                 />
               )}
               {item.icon && <CardIcon name={item.icon} />}
-              {item.emoji && <span className="cs-card-emoji">{item.emoji}</span>}
-              {item.label && <span className="cs-card-label">{item.label}</span>}
+              {item.emoji && item.label && block.variant !== "centered" ? (
+                // a left-aligned card puts its label to the right of the emoji, on one row
+                <div className="cs-card-top">
+                  <span className="cs-card-emoji">{item.emoji}</span>
+                  <span className="cs-card-label">{item.label}</span>
+                </div>
+              ) : (
+                <>
+                  {item.emoji && <span className="cs-card-emoji">{item.emoji}</span>}
+                  {item.label && <span className="cs-card-label">{item.label}</span>}
+                </>
+              )}
               {item.title && <h4>{item.title}</h4>}
               {item.desc && <p>{item.desc}</p>}
             </div>
@@ -386,7 +400,7 @@ function Block({ block }) {
       return (
         <div className="cs-honest-note">
           <span className="cs-honest-note-label">{block.label || "Honest note"}</span>
-          <p>{renderHighlighted(block.value)}</p>
+          <p>{block.value}</p>
         </div>
       );
 
@@ -413,7 +427,7 @@ function Block({ block }) {
           }
         >
           {block.label && <span className="cs-callout-label">{block.label}</span>}
-          <p className="md-headline-small">{renderHighlighted(block.value)}</p>
+          <p className="md-headline-small">{block.value}</p>
         </div>
       );
     }
@@ -582,6 +596,43 @@ function Block({ block }) {
         <ImagePlaceholder label={block.label} />
       );
 
+    case "heading":
+      // a sub-heading in the same style as the prototypes' and the personas' headings
+      return <h5 className="cs-lra-heading md-headline-small">{block.title}</h5>;
+
+    case "split":
+      // text on one half, one image on the other
+      return (
+        <div className="cs-split">
+          <div className="cs-split-text">
+            <Paragraphs value={block.text} />
+          </div>
+          <div className="cs-split-media">
+            <img className="cs-split-img" src={block.src} alt={block.label || ""} loading="lazy" />
+          </div>
+        </div>
+      );
+
+    case "titled-image":
+      // a sub-heading and a short intro, with one screenshot in a gray hairline frame beneath
+      return (
+        <>
+          {block.title && <h5 className="cs-lra-heading md-headline-small">{block.title}</h5>}
+          {block.intro && <p className="cs-lra-intro">{block.intro}</p>}
+          <img
+            className="cs-image cs-image--gray-outline"
+            src={block.src}
+            alt={block.label || ""}
+            loading="lazy"
+            // a screenshot that carries its own rounded corners: the frame follows the same curve
+            style={block.radius ? { borderRadius: block.radius } : undefined}
+          />
+        </>
+      );
+
+    case "captioned-stack":
+      return <CaptionedStack tag={block.tag} items={block.items} />;
+
     case "video":
       if (!block.src) return <VideoPlaceholder label={block.label} />;
       return (
@@ -648,7 +699,7 @@ function Block({ block }) {
         <div className="cs-step">
           <div className="cs-step-head">
             {block.num && <span className="cs-step-num">{block.num}</span>}
-            <h4 className="cs-step-title">{renderHighlighted(block.title)}</h4>
+            <h4 className="cs-step-title">{block.title}</h4>
           </div>
           <div className="cs-step-body">
             {block.blocks.map((b, i) => (

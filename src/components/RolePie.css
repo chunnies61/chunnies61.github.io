@@ -51,10 +51,13 @@
 .cs-pie-pct.is-s3,
 .cs-pie-pct.is-other { fill: #1f2228; }
 
+/* The legend reads left to right, with no dividers between the roles; the roles folded into
+   "Other roles" sit in small type under it. It wraps onto a second row when it runs out of room. */
 .cs-pie-legend {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 14px 24px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -62,25 +65,18 @@
 
 .cs-pie-legend li {
   display: grid;
-  grid-template-columns: 12px minmax(0, 1fr) auto;
-  align-items: baseline;
-  column-gap: 10px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--cs-sc-grid);
-}
-
-.cs-pie-legend li:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
+  grid-template-columns: 10px auto;
+  align-items: start;
+  column-gap: 8px;
 }
 
 /* Lined up with the first line of the name, even when the name runs to two */
 .cs-pie-swatch {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 3px;
   align-self: start;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 .cs-pie-swatch.is-s1 { background: var(--cs-sc-s1); }
 .cs-pie-swatch.is-s2 { background: var(--cs-sc-s2); }
@@ -91,23 +87,30 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-size: 13px;
+  max-width: 220px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--text);
 }
 
 .cs-pie-parts {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 500;
   color: var(--text-soft);
 }
 
 .cs-pie-val {
+  margin-left: 2px;
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--text);
   font-variant-numeric: tabular-nums;
+}
+
+.cs-pie-heading {
+  margin: 0;
+  color: var(--text);
 }
 
 /* No card frame: the pie sits straight on the page, so only the scorecard that

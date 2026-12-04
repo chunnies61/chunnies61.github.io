@@ -1,8 +1,8 @@
 {
   "slug": "lending-solutions-redesign",
   "title": "Lending Solutions Redesign",
-  "subtitle": "Turning a loan workflow no single team owned into one everyone could see, own and fix",
-  "summary": "Making an unowned loan workflow visible enough to fix",
+  "subtitle": "Connecting the tools bankers use to request and manage loans, so a request takes less time and comes back right the first time",
+  "summary": "Connecting disconnected loan tools to cut task time and rework",
   "tags": [
     "B2B",
     "Loan Request App",
@@ -36,10 +36,7 @@
       "blocks": [
         {
           "type": "text",
-          "value": [
-            "==The Global Private Bank spans USPB (55 U.S. markets) and IPB across APAC, EMEA and LatAm: 1,000+ advisors, clients in 140+ countries, nine languages, 30+ regulators.== Lending is one product line inside that footprint.",
-            "I own two products in that origination journey."
-          ]
+          "value": "The Global Private Bank spans USPB (55 U.S. markets) and IPB across APAC, EMEA and LatAm: clients in 140+ countries, nine languages, 30+ regulators. I own two products in its lending origination journey."
         },
         {
           "type": "cards",
@@ -58,55 +55,88 @@
               "desc": "Deal Journey, Portfolio Health, Doc QC, Approvals and more."
             }
           ]
-        },
-        {
-          "type": "text",
-          "value": "Between them sits every role that touches a loan (Bankers, SC Advisors, Lender Specialists, Credit Risk and Middle Office) and every handoff where it can go wrong."
         }
       ]
     },
     {
       "id": "brief",
       "kicker": "The Problem",
-      "title": "The brief, and why it was wrong",
+      "title": "Too many tools, too much back and forth",
       "blocks": [
         {
           "type": "text",
-          "value": [
-            "The brief arrived narrow: the intake form is bad, so clean it up and cut the rework."
+          "value": "About six in ten loan requests bounced back at least once. Bankers juggled disconnected tools in an outdated experience, with a lot of back and forth. A banker's time is precious: it belongs with client relationships, not loan request forms. And no one owned the workflow end to end. For an internal tool, the goal was efficiency: cut task completion time and get requests right the first time (a low NIGO, or “not in good order”, rate)."
+        },
+        {
+          "type": "text",
+          "value": "This is where every request used to start, in Loan Request 2.0:"
+        },
+        {
+          "type": "captioned-stack",
+          "tag": "The previous experience",
+          "items": [
+            {
+              "src": "/images/lra-before-request-type.png",
+              "caption": "Before you could start, you had to pick one of six request types."
+            },
+            {
+              "src": "/images/lra-before-stepper.png",
+              "caption": "That choice decided the stepper, which reshaped itself for every request type, so you kept jumping around."
+            }
           ]
         },
         {
           "type": "text",
-          "value": "The business heard a UI problem. Before redesigning anything, I wanted to know whether it was one."
+          "value": "Three problems stood out, and the work that follows answers each one:"
         },
         {
-          "type": "callout",
-          "label": "The reframe",
-          "value": "The form wasn't the problem. It collected what the Banker knew, but was judged against what Credit needed. It was a handoff mismatch, not a UI one."
+          "type": "cards",
+          "columns": 3,
+          "variant": "centered",
+          "items": [
+            {
+              "emoji": "⚠️",
+              "title": "NIGO",
+              "desc": "Requests came back not-in-good-order, for the Banker to fix and resubmit"
+            },
+            {
+              "emoji": "🔄",
+              "title": "Restart",
+              "desc": "An error partway through meant starting the request over from the top"
+            },
+            {
+              "emoji": "🤝",
+              "title": "Handoffs",
+              "desc": "Credit Middle Office chased the missing pieces by email, one at a time"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "I audited 40 recent loan requests with Middle Office: ~60% bounced at least once, and missing collateral and entity detail was the reason more often than anything else."
         }
       ]
     },
     {
       "id": "discovery",
       "kicker": "Discovery",
-      "title": "Mapping a workflow nobody owned end to end",
+      "title": "Mapping the whole workflow, end to end",
       "blocks": [
         {
           "type": "text",
           "value": [
-            "Proving that meant seeing the whole chain, and no one could show it to me. Each role knew its own segment and assumed the next worked. With no documented IA or personas, everyone designed against their own mental model.",
+            "Those problems cut across every role, and with no documented IA or personas, everyone designed against their own mental model.",
             "Before fixing the workflow, I had to build the foundation it was missing."
           ]
         },
         {
           "type": "step",
           "num": "1",
-          "title": "==Build the missing source of truth==",
+          "title": "Build the missing source of truth",
           "blocks": [
             {
               "type": "text",
-              "value": "I interviewed lenders and domain owners in every role, joining their check-ins and morning meetings to reach the client-facing ones. Then I turned what I heard into two artefacts: an information architecture of the Lending Workspace, from L1 products down to page controls, and personas capturing each role's goals, jobs and pain points."
+              "value": "I interviewed lenders and domain owners in every role, joining their check-ins and morning meetings to reach the client-facing ones. Then I turned what I heard into two artefacts: an information architecture of the Lending Workspace, the scattered tools that had to become one, from L1 products down to page controls, and personas capturing each role's goals, jobs and pain points."
             },
             {
               "type": "ia-map",
@@ -252,6 +282,10 @@
               "label": "Lending Workspace information architecture"
             },
             {
+              "type": "heading",
+              "title": "Lending personas"
+            },
+            {
               "type": "text",
               "value": "Who to go deep with wasn't a guess. The Workspace's own usage is concentrated in a handful of roles, so those are the ones I spent the most time with."
             },
@@ -299,7 +333,6 @@
             },
             {
               "type": "persona-tabs",
-              "title": "Lending personas",
               "intro": "Four roles carry a loan from first conversation to funding, and each needs something different from the same workspace. Switch tabs to compare them side by side.",
               "label": "Lending personas, one tab per role",
               "personas": [
@@ -685,8 +718,7 @@
               ]
             },
             {
-              "type": "callout",
-              "label": "Impact beyond my project",
+              "type": "text",
               "value": "Both became the team's source of truth. Designers and POs now cite them in their own reviews and roadmaps."
             }
           ]
@@ -694,7 +726,7 @@
         {
           "type": "step",
           "num": "2",
-          "title": "==Trace one real deal==",
+          "title": "Trace one real deal",
           "blocks": [
             {
               "type": "text",
@@ -707,38 +739,11 @@
             },
             {
               "type": "text",
-              "value": "The same stalls kept recurring, and the most consistent was this: requests reached Credit without the collateral and entity details the Banker was never asked for, the asset basis and ownership structure needed to size the facility."
-            },
-            {
-              "type": "cards",
-              "columns": 3,
-              "variant": "centered",
-              "items": [
-                {
-                  "emoji": "⚠️",
-                  "title": "NIGO",
-                  "desc": "Requests came back not-in-good-order, for the Advisor to fix and resubmit"
-                },
-                {
-                  "emoji": "🔄",
-                  "title": "Restart",
-                  "desc": "An error partway through meant starting the request over from the top"
-                },
-                {
-                  "emoji": "🤝",
-                  "title": "Handoffs",
-                  "desc": "Credit Middle Office chased the missing pieces by email, one at a time"
-                }
-              ]
+              "value": "The walk-through confirmed the three problems, and the most consistent trace was this: requests reached Credit without the collateral and entity details the Banker was never asked for, the asset basis and ownership structure needed to size the facility."
             },
             {
               "type": "text",
-              "value": "The system rewarded institutional knowledge. Advisors had to already know what Credit would ask, and anyone who didn't paid for it in rework."
-            },
-            {
-              "type": "honest-note",
-              "label": "The baseline",
-              "value": "I audited 40 recent loan requests with Middle Office: ~60% bounced at least once, and missing collateral and entity detail was the reason more often than anything else."
+              "value": "The system rewarded institutional knowledge. Bankers had to already know what Credit would ask, and anyone who didn't paid for it in rework."
             }
           ]
         }
@@ -747,102 +752,39 @@
     {
       "id": "alignment",
       "kicker": "Alignment",
-      "title": "Manufacturing an owner for an unowned problem",
+      "title": "Getting four teams to fix the seams together",
       "blocks": [
         {
           "type": "text",
           "value": [
-            "The evidence was clear; the owner wasn't. The workflow crossed four teams in USPB and IPB, each with its own regulators and roadmap. POs owned their slices deeply, but ==nobody owned the seams==, so \"fix the intake\" bounced between the Loan Request App and Credit."
+            "The evidence was clear; the owner wasn't. The workflow crossed four teams in USPB and IPB, each with its own regulators and roadmap. POs owned their slices deeply, but nobody owned the seams, so \"fix the intake\" bounced between the Loan Request App and Credit."
           ]
         },
         {
           "type": "step",
           "num": "1",
-          "title": "==Make alignment a habit, not a meeting==",
+          "title": "Make alignment a habit, not a meeting",
           "blocks": [
             {
               "type": "text",
-              "value": "With a pilot already live in USPB, EMEA and APAC, one workshop wouldn't keep specialised, distributed teams aligned. So I set up three recurring rituals."
-            },
-            {
-              "type": "cards",
-              "columns": 3,
-              "items": [
-                {
-                  "emoji": "🚪",
-                  "title": "Design office hours",
-                  "desc": "Any PO's question, before it became a conflict."
-                },
-                {
-                  "emoji": "📣",
-                  "title": "Socialised decisions",
-                  "desc": "The why behind each decision, not just the screens."
-                },
-                {
-                  "emoji": "🔧",
-                  "title": "Refinement calls",
-                  "desc": "Feasibility issues caught before anything got built wrong."
-                }
-              ]
-            },
-            {
-              "type": "callout",
-              "label": "Why it worked",
-              "value": "Alignment isn't a document; it's presence. Being in the rooms where work was scoped made me the link between siloed owners."
+              "value": "With a pilot already live in USPB, EMEA and APAC, one workshop wouldn't keep specialised, distributed teams aligned. So I set up three recurring rituals: design office hours for any PO's question before it became a conflict, socialised decisions that explained the why and not just the screens, and refinement calls that caught feasibility issues before anything got built wrong."
             }
           ]
         },
         {
           "type": "step",
           "num": "2",
-          "title": "==Bring design upstream of the roadmap==",
+          "title": "Bring design upstream of the roadmap",
           "blocks": [
             {
-              "type": "text",
-              "value": [
+              "type": "split",
+              "text": [
                 "The rituals kept teams in sync, but not in sequence: every owner could defend their slice, and no one could order the work across all of them.",
-                "When leadership called a three-day portfolio workshop at the Ohio HQ, I joined as the only designer among POs, journey owners, data, architecture and risk, walking each initiative through to owner, dependency and sequence."
-              ]
-            },
-            {
-              "type": "image",
-              "src": "/images/lending-hq-workshop.jpg",
-              "label": "Three days at the Ohio HQ"
-            },
-            {
-              "type": "text",
-              "value": "I brought prototypes, and they became the room's reference points. The agenda named them. Framing every feature by persona and journey, rather than by system boundary, shaped the Workspace model we left with: persona views and work queues, one experience instead of ten apps."
-            },
-            {
-              "type": "text",
-              "value": "The three futures I put in front of them:"
-            },
-            {
-              "type": "list",
-              "items": [
-                {
-                  "title": "One Request, Any Deal",
-                  "desc": "no SBL-vs-Custom fork, the split behind mis-routed intake."
-                },
-                {
-                  "title": "AI Application Agent",
-                  "desc": "chat, and the system drafts the ticket."
-                },
-                {
-                  "title": "Collateral-First Builder",
-                  "desc": "start from assets; size, rate and headroom update live."
-                }
-              ]
-            },
-            {
-              "type": "vision-prototype",
-              "title": "The three future-vision proposals, side by side",
-              "intro": "Switch variants to compare today's Loan Request workflow with the three futures I put in front of the room. These are the prototypes I used to help leadership decide where the product goes next."
-            },
-            {
-              "type": "callout",
-              "label": "Why it mattered",
-              "value": "As the only designer at the portfolio table, I helped leadership choose a direction instead of handing design a backlog to decorate."
+                "When leadership called a three-day portfolio workshop at the Ohio HQ, I joined as the only designer among POs, journey owners, data, architecture and risk, walking each initiative through to owner, dependency and sequence.",
+                "I brought prototypes, and they became the room's reference points. The agenda named them. Framing every feature by persona and journey, rather than by system boundary, shaped the Workspace model we left with: persona views and work queues, one experience instead of ten apps."
+              ],
+              "src": "/images/lending-hq-workshop-screen.jpg",
+              "label": "Walking the portfolio through on screen at the Ohio HQ"
             }
           ]
         }
@@ -858,28 +800,49 @@
           "value": "A direction isn't a release. No PO ran cover: I drove the build across four teams without authority over any of them. What carried it was artefacts, not opinions."
         },
         {
+          "type": "text",
+          "value": "Each of the three problems got its own fix:"
+        },
+        {
           "type": "cards",
-          "columns": 2,
+          "columns": 3,
+          "variant": "centered",
           "items": [
             {
-              "emoji": "🖱️",
-              "title": "Prototypes, not specs",
-              "desc": "Clickable flows exposed what specs hid, like an unreadable collateral field. v1 shipped fixes for the costliest stalls and parked the rest."
+              "emoji": "⚠️",
+              "label": "Fixes NIGO",
+              "title": "Validate at source",
+              "desc": "Rules are checked as the request is made, and Credit's details are asked for up front."
             },
             {
-              "emoji": "📊",
-              "title": "Anchored to the baseline",
-              "desc": "“Six in ten get redone” settled every argument."
+              "emoji": "🔄",
+              "label": "Fixes Restart",
+              "title": "Fix it in place",
+              "desc": "Mistakes are flagged where they happen, and the Steps list jumps you back to them."
+            },
+            {
+              "emoji": "🤝",
+              "label": "Fixes Handoffs",
+              "title": "Connected workspace",
+              "desc": "The request carries what Credit needs, and the Deal Journey Tracker follows each deal end to end."
             }
           ]
         },
         {
+          "type": "titled-image",
+          "title": "A new way to design: prototyping in code",
+          "intro": "Everything I delivered here was a web-coded prototype, not a Figma file, handed straight to stakeholders. Beyond user testing, the POs used them to align with each other, and I used them to walk our bankers through the flow.",
+          "src": "/images/vscode-web-coding.png",
+          "radius": "0.9% / 1.39%",
+          "label": "Building a prototype in VS Code with an AI assistant"
+        },
+        {
           "type": "text",
-          "value": "Regional variants shipped on one skeleton: conditional logic adds what each market requires instead of forking the product. Try both products below."
+          "value": "Now a banker just adds the parties, the app reads their existing facilities and builds the path from what they do next, and one Steps list keeps the whole route in view. Regional variants ship on one skeleton: conditional logic adds what each market requires instead of forking the product. Try both products below."
         },
         {
           "type": "lra-prototype",
-          "title": "Loan Request App",
+          "title": "New Loan Request App",
           "intro": "Where a request begins: the banker adds the parties, acts on an existing facility or builds a new deal, and gets an indicative offer, with Credit's rules checked at entry instead of after submission."
         },
         {
@@ -919,58 +882,42 @@
           ]
         },
         {
-          "type": "text",
-          "value": [
-            "The new Loan Request App is live and in use globally. Clients usually finish the new e-CQ credit questionnaire in about 5 minutes, and sometimes in as little as 3.",
-            "Validate-at-source intake brought new-ticket NIGO ==down to ~22% from ~60%==. NIGO (not in good order) is the firm's own term for the bounce-back rework I set out to reduce. It's a programme-level result: the redesign contributed alongside process and training changes."
+          "type": "list",
+          "items": [
+            "The new Loan Request App is live and in use globally.",
+            "Clients usually finish the new e-CQ credit questionnaire in about 5 minutes, and sometimes in as little as 3.",
+            "Banker adoption is up 12% and UMUX-Lite scores are up 30%.",
+            "Validate-at-source intake brought the new-ticket NIGO rate down to ~22% from ~60%. It's a programme-level result: the redesign contributed alongside process and training changes.",
+            "Pilot users called the new Loan Request App “much smoother,” “super easy to use” and “a big improvement” on the old one.",
+            "The Workspace's Deal Journey Tracker now integrates the e-CQ credit questionnaire and covers IPB SBL and Custom deals, so each deal can be followed end to end across the handoffs I mapped."
           ]
-        },
-        {
-          "type": "honest-note",
-          "label": "In their words",
-          "value": "Pilot users called the new Loan Request App “much smoother,” “super easy to use” and “a big improvement” on the old one."
-        },
-        {
-          "type": "text",
-          "value": "The Workspace gained coherence too: the Deal Journey Tracker now integrates the eCQ credit questionnaire and covers IPB SBL and Custom deals, giving end-to-end visibility across the handoffs I mapped. And the IA and personas remain the team's source of truth."
         }
       ]
     },
     {
       "id": "reflection",
       "kicker": "Reflection",
-      "title": "Ownership problems in a design costume",
+      "title": "One pane of glass, not another tool",
       "blocks": [
         {
           "type": "callout",
           "label": "The takeaway",
-          "value": "The hardest problems here weren't design problems. They were ownership problems in a design costume. My job was to make the invisible visible until the right call became obvious."
+          "value": "Users don't need more tools. They need the next one, already connected. So I design for the single pane of glass, not the single product: where it sits in the whole experience, with no duplicated work, one unified feel, and a seamless hand-off to every app around it."
         },
         {
-          "type": "text",
-          "value": "Three moves proved repeatable beyond this project:"
-        },
-        {
-          "type": "cards",
-          "columns": 3,
+          "type": "list",
           "items": [
             {
-              "emoji": "🗺️",
-              "label": "Move 1",
-              "title": "Build the source of truth",
-              "desc": "My IA and personas still anchor how the team works."
-            },
-            {
-              "emoji": "🔍",
-              "label": "Move 2",
-              "title": "Make the problem undeniable",
-              "desc": "Six in ten requests bounced; after that, nobody argued."
-            },
-            {
-              "emoji": "🧪",
-              "label": "Move 3",
               "title": "Design upstream",
-              "desc": "Prototypes gave leadership something to decide against."
+              "desc": "Prototypes in the room beat specs after the fact."
+            },
+            {
+              "title": "Fix it at the source",
+              "desc": "Catch the error where it's made, not downstream."
+            },
+            {
+              "title": "Ship the costliest fix first",
+              "desc": "v1 fixed the stalls that cost the most and parked the rest, so something real was live while the debate about everything else carried on."
             }
           ]
         },
