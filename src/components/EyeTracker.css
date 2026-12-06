@@ -1,0 +1,94 @@
+/* ══ Eye tracker ═══════════════════════════════════════════
+   From Bencho (bencho.dev), MIT licensed: bencho.dev/licence.
+   See EyeTracker.jsx. The frame holds the largest ball the
+   Size knob allows, so the wall never rescales it. */
+
+/* ── Bencho's design tokens, mapped onto this site's ────────
+   The component reads six custom properties it does not define. Each is
+   taken from what this site already uses for the same job, and written
+   here on the component's own root so nothing leaks out:
+
+     --font-ui     the site's own UI font, already a global (DM Sans); used as is
+     --bg, --ink   only read by Bencho's logo-mark rules, which this site has
+                   no use for and which are left out, so nothing to map
+     --card        only a fallback for the caret; the caret takes the eyes' colour here
+     --fill-slab   the ball's body: white, as in Bencho's own default
+     --fill-on     the eyes: the deep charcoal the site already uses for its
+                   darkest ink (the footer, the skill drawings), just short of black
+
+   A white body on this site's pale, graph-paper pages would all but vanish, so
+   a soft shadow (below) holds its shape; there is no outline. */
+.eyt {
+  --fill-slab: #ffffff;
+  --fill-on: #1f2228;
+
+  width: 200px;
+  height: 200px;
+  display: grid;
+  place-items: center;}
+
+.eyt-ball {
+  width: var(--eyt-size, 100px);
+  height: var(--eyt-size, 100px);
+  overflow: visible;
+  filter: drop-shadow(0 4px 10px rgba(20, 32, 61, 0.12));}
+
+/* the ball is the Fill's own slab and the eyes its ink: white
+   with dark eyes on a light fill, near-black with light eyes on
+   a dark one */
+.eyt-body { fill: var(--fill-slab, #ffffff); }
+
+.eyt-eye { fill: var(--fill-on, #0b0b0d); }
+
+/* the optional cat ears are the body's own white, nothing more */
+.eyt-ear { fill: var(--fill-slab, #ffffff); }
+
+/* a press on the toy opens a chat bubble off its lower right: the
+   pet's bubble, its square corner pointing back at the face */
+.eyt { position: relative; }
+
+/* a press gives a little under the finger and springs back out */
+.eyt-ball[data-poke] {
+  cursor: pointer;
+  transform-origin: center;
+  transition: scale 420ms cubic-bezier(0.24, 1.34, 0.38, 1);
+  -webkit-tap-highlight-color: transparent;}
+
+.eyt-ball[data-poke]:active { scale: 0.96; transition-duration: 160ms; transition-timing-function: ease; }
+
+.eyt-say {
+  position: absolute;
+  left: calc(50% + var(--eyt-size, 100px) * 0.36);
+  top: calc(50% + var(--eyt-size, 100px) * 0.3);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 34px;
+  padding: 0 16px;
+  border-radius: 6px 14px 14px 14px;
+  background: var(--tint, #ffc9dd);
+  box-shadow: inset 0 -1.5px 0 rgba(0, 0, 0, 0.1);
+  color: var(--fill-on, #1f2228);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 400;
+  white-space: nowrap;
+  transform-origin: top left;
+  opacity: 0;
+  scale: 0.85;
+  pointer-events: none;
+  transition: opacity 160ms ease, scale 220ms cubic-bezier(0.24, 1.34, 0.38, 1), background-color 220ms ease;
+  letter-spacing: 0em;}
+
+.eyt-say[data-on] { opacity: 1; scale: 1; }
+
+/* the caret is the colour of the bubble's text, the charcoal of the eyes */
+.eyt-caret {
+  width: 1.5px;
+  height: 13px;
+  border-radius: 1px;
+  background: var(--fill-on, #1f2228);
+  animation: pet-caret 1s steps(1) infinite;}
+
+@keyframes pet-caret {
+  50% { opacity: 0; }}

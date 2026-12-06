@@ -1763,8 +1763,16 @@ a.cs-index-item.is-active:hover {
   padding: 48px 32px;
 }
 
-.cs-protected-lock {
-  font-size: 40px;
+/* the watching ball where the lock emoji was; its own frame is only as tall as the ball, and
+   there is room beneath it for the speech bubble that opens when it is poked */
+.cs-protected-face {
+  margin-top: 12px;   /* the ears stand a little above the ball */
+  margin-bottom: 28px;
+}
+
+.cs-protected-face .eyt {
+  width: auto;
+  height: auto;
 }
 
 .cs-protected h2 {

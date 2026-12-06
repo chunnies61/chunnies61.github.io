@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import EyeTracker from "./EyeTracker";
 
 /* Password gate for protected work. Unlocking is remembered per slug in
    localStorage, so the case study and its companion pages share one lock. */
@@ -38,7 +39,10 @@ export default function PasswordGate({ onUnlock }) {
   return (
     <main className="cs-gate">
       <div className="cs-protected">
-        <span className="cs-protected-lock">🔒</span>
+        {/* the ball watches the cursor anywhere on this page; poking it makes it say something */}
+        <div className="cs-protected-face">
+          <EyeTracker size={96} shape="Rounded" eyes="Slant" within=".cs-gate" ears gap={0.3} />
+        </div>
         <h1>This is a protected page</h1>
         <p>
           Enter the passcode to view it, or reach out and I'm happy to walk you through it
