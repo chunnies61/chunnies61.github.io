@@ -740,11 +740,16 @@ export default function CaseStudy() {
   const { slug } = useParams();
   const study = getCaseStudy(slug);
 
-  const [unlocked, unlock] = useUnlocked(slug, Boolean(study?.protected));
+  // While working locally, adding ?gate to a case study's address shows its passcode page every time,
+  // whether or not the study is protected and even if this browser has already unlocked it, so the page
+  // can be looked at and restyled. The built site ignores it.
+  const previewGate = import.meta.env.DEV && new URLSearchParams(window.location.search).has("gate");
+  const gated = Boolean(study?.protected) || previewGate;
+  const [unlocked, unlock] = useUnlocked(slug, gated);
 
   if (!study) return <Navigate to="/" replace />;
 
-  const isLocked = Boolean(study.protected && !unlocked);
+  const isLocked = Boolean(gated && (previewGate || !unlocked));
 
   const otherLinks = (study.otherProjects || [])
     .map((title) => caseStudies.find((cs) => cs.title === title))
