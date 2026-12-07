@@ -8,7 +8,7 @@ import { getCaseStudy } from "../data/caseStudies";
    so it's in place when Analytics records the page view. */
 
 const SITE = "Yichun Liu";
-const HOME = "Yichun Liu - Staff Product Designer";
+const HOME = "Yichun Liu - Senior Product Designer";
 const PAGES = {
   "/": HOME,
   "/about": `About · ${SITE}`,
