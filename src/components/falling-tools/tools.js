@@ -8,10 +8,12 @@
 // { label: 'Something', domain: 'example.com' }
 
 import claude from './icons/claude.svg';
+import claudeCode from './icons/claude-code.svg';
 import chatgpt from './icons/chatgpt.svg';
 import figma from './icons/figma.svg';
-import creativeCloud from './icons/creative-cloud.svg';
-import sketch from './icons/sketch.svg';
+import vscode from './icons/vscode.svg';
+import github from './icons/github.svg';
+import jira from './icons/jira.svg';
 
 import zeroToOne from './icons/0-to-1.svg';
 import aiNative from './icons/ai-native.svg';
@@ -24,10 +26,12 @@ import systemsThinking from './icons/systems-thinking.svg';
 
 export const TOOLS = [
   { label: 'Claude', src: claude },
+  { label: 'Claude Code', src: claudeCode },
   { label: 'ChatGPT', src: chatgpt },
   { label: 'Figma', src: figma },
-  { label: 'Creative Cloud', src: creativeCloud },
-  { label: 'Sketch', src: sketch },
+  { label: 'VS Code', src: vscode },
+  { label: 'GitHub', src: github },
+  { label: 'Jira', src: jira },
 
   { label: '0-to-1', src: zeroToOne, aspect: 2.0 },
   { label: 'AI Native', src: aiNative, aspect: 2.6176 },

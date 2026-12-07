@@ -41,7 +41,7 @@ export default function PasswordGate({ onUnlock }) {
       <div className="cs-protected">
         {/* the ball watches the cursor anywhere on this page; poking it makes it say something */}
         <div className="cs-protected-face">
-          <EyeTracker size={96} shape="Rounded" eyes="Slant" within=".cs-gate" ears gap={0.3} />
+          <EyeTracker size={82} shape="Rounded" eyes="Slant" within=".cs-gate" ears gap={0.35} extraLines={["Please enter the passcode."]} />
         </div>
         <h1>This is a protected page</h1>
         <p>

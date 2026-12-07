@@ -122,7 +122,7 @@ const SHAPES = {
   Cube: "M30 6 H70 A24 24 0 0 1 94 30 V70 A24 24 0 0 1 70 94 H30 A24 24 0 0 1 6 70 V30 A24 24 0 0 1 30 6 Z",
   /* the same soft square with much rounder corners (34 against the cube's 24), halfway to a
      circle: this site's addition, for a friendlier face */
-  Rounded: "M40 6 H60 A34 34 0 0 1 94 40 V60 A34 34 0 0 1 60 94 H40 A34 34 0 0 1 6 60 V40 A34 34 0 0 1 40 6 Z",
+  Rounded: "M6 50 V46 A40 40 0 0 1 46 6 H54 A40 40 0 0 1 94 46 V50 C94 79 79 94 50 94 C21 94 6 79 6 50 Z",
   Pill: "M34 17 H66 A33 33 0 0 1 66 83 H34 A33 33 0 0 1 34 17 Z",
   /* six sides with softened corners: stood on a point, and lying
      on a flat side */
@@ -130,10 +130,10 @@ const SHAPES = {
   "Hex flat": "M91.50 59.53 L79.00 81.18 Q73.50 90.70 62.50 90.70 L37.50 90.70 Q26.50 90.70 21.00 81.18 L8.50 59.53 Q3.00 50.00 8.50 40.47 L21.00 18.82 Q26.50 9.30 37.50 9.30 L62.50 9.30 Q73.50 9.30 79.00 18.82 L91.50 40.47 Q97.00 50.00 91.50 59.53 Z",
 };
 
-/* ── the ears: a plain white triangle each, left one written out and the right one its mirror ──
+/* ── the ears: a soft white curve-sided point each, left one written out and the right one its mirror ──
    Each stands on the top corner with its foot inside the body and its outer edge running along
    the curve of the rounded corner, leaning a little outward, with a rounded tip. */
-const EAR = "M11 36 L13 -2 Q14.5 -7.5 19.5 -4.5 L46 12 Z";
+const EAR = "M11.5 33 C10.2 21.5 10.8 9 14 -2.5 Q16.5 -8 21 -5 C29.5 -2 39 4.5 46.5 12 Z";
 
 /* ── morphing between shapes ────────────────────────────────
    The shapes are written as different kinds of path — arcs for
@@ -217,6 +217,8 @@ export default function EyeTracker({
   /* half the gap between the eyes, as a fraction of the radius; also an addition, and it
      defaults to Bencho's own spacing (GAP, above) */
   gap = GAP,
+  /* more lines for its bubble, added to the built-in ones; an addition, empty by default */
+  extraLines = [],
 } = {}) {
   const still = stillness();
   const box = useRef(null);
@@ -229,10 +231,11 @@ export default function EyeTracker({
   const poke = async () => {
     if (idle) return;
     const mine = ++turn.current;
-    const pool = LINES.map((_, i) => i).filter((i) => i !== lastLine.current);
+    const lines = [...LINES, ...extraLines];
+    const pool = lines.map((_, i) => i).filter((i) => i !== lastLine.current);
     const i = pool[Math.floor(Math.random() * pool.length)];
     lastLine.current = i;
-    const line = LINES[i];
+    const line = lines[i];
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     setTint(TINTS[Math.floor(Math.random() * TINTS.length)]);
     setTyped("");
