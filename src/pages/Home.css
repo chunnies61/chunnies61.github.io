@@ -249,6 +249,18 @@ body.has-grid {
   }
 }
 
+/* Phones: the thumbnails sit 20px from each screen edge. The cards drop their side
+   padding and the grid reaches 4px past the page's 24px margin; the top and bottom
+   padding stay for the hover lift. */
+@media (max-width: 640px) {
+  .case-grid {
+    margin-inline: -4px;
+  }
+  .case-card {
+    padding-inline: 0;
+  }
+}
+
 @media (max-width: 760px) {
   .more-card {
     flex-basis: 240px;
