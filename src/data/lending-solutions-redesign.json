@@ -69,24 +69,6 @@
         },
         {
           "type": "text",
-          "value": "This is where every request used to start, in Loan Request 2.0:"
-        },
-        {
-          "type": "captioned-stack",
-          "tag": "The previous experience",
-          "items": [
-            {
-              "src": "/images/lra-before-request-type.png",
-              "caption": "Before you could start, you had to pick one of six request types."
-            },
-            {
-              "src": "/images/lra-before-stepper.png",
-              "caption": "That choice decided the stepper, which reshaped itself for every request type, so you kept jumping around."
-            }
-          ]
-        },
-        {
-          "type": "text",
           "value": "Three problems stood out, and the work that follows answers each one:"
         },
         {
@@ -837,12 +819,34 @@
           "label": "Building a prototype in VS Code with an AI assistant"
         },
         {
+          "type": "heading",
+          "title": "The before and after"
+        },
+        {
+          "type": "text",
+          "value": "First, how it used to look. This is where every request started, in Loan Request 2.0:"
+        },
+        {
+          "type": "captioned-stack",
+          "tag": "Before: the previous experience",
+          "items": [
+            {
+              "src": "/images/lra-before-request-type.png",
+              "caption": "Before you could start, you had to pick one of six request types."
+            },
+            {
+              "src": "/images/lra-before-stepper.png",
+              "caption": "That choice decided the stepper, which reshaped itself for every request type, so you kept jumping around."
+            }
+          ]
+        },
+        {
           "type": "text",
           "value": "Now a banker just adds the parties, the app reads their existing facilities and builds the path from what they do next, and one Steps list keeps the whole route in view. Regional variants ship on one skeleton: conditional logic adds what each market requires instead of forking the product. Try both products below."
         },
         {
           "type": "lra-prototype",
-          "title": "New Loan Request App",
+          "title": "After: the new Loan Request App",
           "intro": "Where a request begins: the banker adds the parties, acts on an existing facility or builds a new deal, and gets an indicative offer, with Credit's rules checked at entry instead of after submission."
         },
         {
@@ -884,7 +888,7 @@
           "type": "list",
           "items": [
             "The new Loan Request App is live and in use globally.",
-          "All $52B of lending growth in 2026 was processed through it.",
+            "All $52B of lending growth in 2026 was processed through it.",
             "Clients usually finish the new e-CQ credit questionnaire in about 5 minutes, and sometimes in as little as 3.",
             "Banker adoption is up 12% and UMUX-Lite scores are up 30%.",
             "Validate-at-source intake brought the new-ticket NIGO rate down to ~22% from ~60%. It's a programme-level result: the redesign contributed alongside process and training changes.",
