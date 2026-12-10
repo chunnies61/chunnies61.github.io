@@ -115,6 +115,76 @@
     ],
     "funFactsImage": "/images/fun-facts-c5d06e.png",
     "funFactsLabel": "Fun facts about me",
+    "recognition": {
+      "eyebrow": "Recognition",
+      "title": "Awards, juries and talks",
+      "groups": [
+        {
+          "group": "Awards",
+          "icon": "🏆",
+          "items": [
+            {
+              "title": "Red Dot Award (4×)",
+              "meta": "Brands & Communication Design · 2026",
+              "links": [
+                { "label": "Sora", "url": "https://www.red-dot.org/project/sora-92728" },
+                { "label": "PawPath", "url": "https://www.red-dot.org/project/pawpath-92758" },
+                { "label": "Afterwards", "url": "https://www.red-dot.org/project/afterwards-92726" },
+                { "label": "Panorama 3 Cloud", "url": "https://www.red-dot.org/project/panorama-3-cloud-92822" }
+              ]
+            },
+            {
+              "title": "MUSE Design Awards (3×), Silver",
+              "meta": "Product Design, UX/UI/IxD and more · 2026",
+              "links": [
+                { "label": "PawPath", "url": "https://design.museaward.com/winners-info.php?id=39626" },
+                { "label": "Afterwards", "url": "https://design.museaward.com/winners-info.php?id=39676" }
+              ]
+            },
+            { "title": "W3 Award, Silver" },
+            {
+              "title": "ADPList Top 50 Mentor",
+              "meta": "UX Design · Jun 2025",
+              "url": "https://adplist.org/community-certifications/top50fresh-jun-2025-ux-design-8ab593"
+            }
+          ]
+        },
+        {
+          "group": "Judging",
+          "icon": "👩‍⚖️",
+          "items": [
+            {
+              "title": "Juror, Webby Awards",
+              "meta": "31st Annual"
+            },
+            { "title": "Juror, DesignRush Best Designs Awards", "meta": "2026" },
+            {
+              "title": "Jury member, Orpetron Web Design Awards",
+              "meta": "2026",
+              "url": "https://www.instagram.com/reels/DeuI_SMPhUV/"
+            },
+            {
+              "title": "Judge, The World of AI Product & Data Hackathon",
+              "meta": "Jan 2027"
+            }
+          ]
+        },
+        {
+          "group": "Press & speaking",
+          "icon": "🎙️",
+          "items": [
+            {
+              "title": "Interview with 优设网 (Uisdc)",
+              "meta": "On my design career, AI in design, and trust in fintech · 2026"
+            },
+            {
+              "title": "Guest talk, live-streamed in China",
+              "meta": "Nearly 20,000 views"
+            }
+          ]
+        }
+      ]
+    },
     "testimonialsEyebrow": "Testimonials",
     "testimonialsTitle": "In their words",
     "testimonials": [

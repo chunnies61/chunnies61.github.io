@@ -1,0 +1,162 @@
+/* ===== Recognition =====
+   Three columns, no cards, no colour. This section sits right above the key-skill
+   tiles, which carry all of this page's colour, so it earns its place by being quiet
+   and quick to scan rather than by competing with them. */
+
+/* ---- the three columns ---- */
+
+.rec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 48px;
+}
+
+.rec-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 6px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gray-900);
+}
+
+/* One mark per column, not one per entry: the mark says what kind of thing this
+   column holds, and repeating it down ten rows says nothing the heading hasn't.
+   Set a little above the label's size so it reads at the same optical weight as
+   the uppercase type beside it. */
+.rec-group-icon {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.rec-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.rec-item:last-child {
+  border-bottom: none;
+}
+
+.rec-item-title {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 600;
+  color: var(--gray-900);
+  text-wrap: pretty;
+}
+
+.rec-item-meta {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 500;
+  color: var(--text-soft);
+  text-wrap: pretty;
+}
+
+/* ---- links ----
+   A linked entry gets a small mark, so a reader can see there is something to click
+   before they hover. Links, not logos: a link can be followed and checked, which is
+   what a credential is for, and it costs the layout nothing. */
+
+.rec-link {
+  color: inherit;
+  background-image: linear-gradient(var(--gray-900), var(--gray-900));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 1.5px;
+  transition: background-size 0.25s ease, color 0.2s ease;
+}
+
+.rec-link:hover {
+  color: var(--accent-dark);
+  background-image: linear-gradient(var(--accent-dark), var(--accent-dark));
+  background-size: 100% 1.5px;
+}
+
+/* Drawn rather than typed: the ↗ character's weight comes from whatever the font
+   gives it, which is too fine next to this text. An SVG sets the stroke directly. */
+.rec-arrow {
+  flex: 0 0 auto;
+  margin-left: 4px;
+  vertical-align: -0.08em;
+  color: var(--text-soft);
+  transition: transform 0.25s ease, color 0.2s ease;
+}
+
+.rec-link:hover .rec-arrow {
+  color: var(--accent-dark);
+  transform: translate(2px, -2px);
+}
+
+/* One award, four projects. Four separate entries would make Red Dot four of the ten
+   things here and turn a breadth list into a Red Dot list, so the projects sit on
+   their own line under the award, each one checkable on red-dot.org. */
+.rec-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 13px;
+  margin-top: 4px;
+}
+
+.rec-proof-link {
+  position: relative;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--accent-dark);
+  transition: opacity 0.2s ease;
+}
+
+/* Hairline separators, drawn rather than typed so one never ends up stranded at the
+   start of a wrapped line */
+.rec-proof-link + .rec-proof-link::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 4px;
+  bottom: 4px;
+  border-left: 1px solid var(--card-border);
+}
+
+.rec-proof-link:hover {
+  opacity: 0.62;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .rec-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 560px) {
+  .rec-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .rec-item {
+    padding: 12px 0;
+  }
+}
