@@ -117,7 +117,7 @@
     "funFactsLabel": "Fun facts about me",
     "recognition": {
       "eyebrow": "Recognition",
-      "title": "Awards, juries and talks",
+      "title": "Beyond the day job",
       "groups": [
         {
           "group": "Awards",
@@ -134,14 +134,14 @@
               ]
             },
             {
-              "title": "MUSE Design Awards (3×), Silver",
+              "title": "MUSE Design Awards (3×)",
               "meta": "Product Design, UX/UI/IxD and more · 2026",
               "links": [
                 { "label": "PawPath", "url": "https://design.museaward.com/winners-info.php?id=39626" },
                 { "label": "Afterwards", "url": "https://design.museaward.com/winners-info.php?id=39676" }
               ]
             },
-            { "title": "W3 Award, Silver" },
+            { "title": "W3 Award" },
             {
               "title": "ADPList Top 50 Mentor",
               "meta": "UX Design · Jun 2025",
